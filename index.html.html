@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños Juanita!</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts elegantes y festivas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            display: ['"Cinzel Decorative"', 'serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+          colors: {
+            roseGold: '#e5989b',
+            softCoral: '#ffb4a2',
+            pastelPink: '#ffcdb2',
+            lavenderGlow: '#e0aaff',
+            champagne: '#fff1e6',
+            goldAccent: '#d4af37',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos personalizados para animaciones de cumpleaños y efectos visuales */
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 28%, #f3d5ff 68%, #ffccd5 100%);
+      min-height: 100vh;
+    }
+
+    /* Texto principal con degradado dorado-rosado y brillo animado */
+    .title-shimmer {
+      background: linear-gradient(
+        90deg,
+        #b5179e 0%,
+        #d4af37 25%,
+        #ff4d6d 50%,
+        #d4af37 75%,
+        #b5179e 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4.5s linear infinite;
+      filter: drop-shadow(0 4px 14px rgba(212, 175, 55, 0.28));
+    }
+
+    @keyframes shimmerText {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Flotación suave para globos y decoraciones */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-16px) rotate(3deg);
+      }
+    }
+
+    @keyframes floatDelayed {
+      0%, 100% {
+        transform: translateY(0px) rotate(2deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(-3deg);
+      }
+    }
+
+    .animate-float-1 {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-float-2 {
+      animation: floatDelayed 6.5s ease-in-out infinite 1s;
+    }
+
+    /* Parpadeo realista de la llama de la vela */
+    @keyframes flickerFlame {
+      0%, 100% {
+        transform: scale(1) rotate(-1deg);
+        opacity: 0.95;
+      }
+      25% {
+        transform: scale(1.08, 0.94) rotate(2deg);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(0.95, 1.06) rotate(-2deg);
+        opacity: 0.88;
+      }
+      75% {
+        transform: scale(1.05, 0.97) rotate(1deg);
+        opacity: 1;
+      }
+    }
+
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flickerFlame 1.4s infinite ease-in-out;
+    }
+
+    /* Pulso suave en la flecha de siguiente */
+    @keyframes arrowBounceRight {
+      0%, 100% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(8px);
+      }
+    }
+
+    .animate-arrow-right {
+      animation: arrowBounceRight 1.5s infinite ease-in-out;
+    }
+
+    /* Animación suave de entrada al cambiar de pestaña */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-tab-enter {
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Efecto Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 50px rgba(181, 23, 158, 0.12),
+                  inset 0 0 24px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Animación sutil para las tarjetas al abrirse */
+    @keyframes cardPop {
+      0% { transform: scale(0.96); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .card-revealed {
+      animation: cardPop 0.4s ease-out forwards;
+      background: linear-gradient(135deg, #ffffff 0%, #fff0f6 100%) !important;
+      border-color: #d4af37 !important;
+    }
+  </style>
+</head>
+<body class="font-sans text-rose-950 antialiased selection:bg-pink-200 selection:text-rose-900">
+
+  <!-- Lienzo de Confeti y Partículas Brillantes (pointer-events-none estricto) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+  <!-- Barra superior flotante: Indicador de pestañas y controles festivos -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-8 py-3 pointer-events-none">
+    <!-- Botón de regreso (visible en Pestaña 2) -->
+    <div class="pointer-events-auto relative z-50">
+      <button
+        id="btn-back"
+        type="button"
+        style="display: none;"
+        class="items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white text-rose-800 border border-amber-300/80 shadow-md backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        aria-label="Volver a la portada"
+      >
+        <svg class="w-4 h-4 text-rose-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span class="pointer-events-none">← Volver</span>
+      </button>
+    </div>
+
+    <!-- Indicador de 2 pestañas -->
+    <div class="pointer-events-auto relative z-50 flex items-center gap-2.5 bg-white/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-300/60 shadow-sm">
+      <button
+        id="dot-1"
+        type="button"
+        class="w-7 h-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300 cursor-pointer"
+        title="Pestaña 1: Celebración"
+        aria-label="Ir a Pestaña 1"
+      ></button>
+      <button
+        id="dot-2"
+        type="button"
+        class="w-2.5 h-2.5 rounded-full bg-rose-300 hover:bg-rose-400 transition-all duration-300 cursor-pointer"
+        title="Pestaña 2: Dedicatoria"
+        aria-label="Ir a Pestaña 2"
+      ></button>
+    </div>
+
+    <!-- Botones rápidos de Confeti Extra y Música -->
+    <div class="pointer-events-auto relative z-50 flex items-center gap-2">
+      <button
+        id="btn-burst"
+        type="button"
+        class="p-2.5 rounded-full bg-white/90 hover:bg-white text-amber-600 border border-amber-300/80 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+        title="Lanzar más confeti"
+        aria-label="Lanzar más confeti"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+      </button>
+
+      <button
+        id="btn-music"
+        type="button"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/90 hover:bg-white text-rose-700 border border-amber-300/80 shadow-sm backdrop-blur-md text-xs font-medium transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        title="Melodía de cumpleaños"
+      >
+        <svg id="music-icon" class="w-4 h-4 text-rose-500 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+        </svg>
+        <span id="music-label" class="hidden sm:inline pointer-events-none">Música</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DE LAS 2 PESTAÑAS -->
+  <main class="relative z-20 min-h-screen w-full flex items-center justify-center px-4 py-16">
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 1: PANTALLA DE BIENVENIDA / CELEBRACIÓN           -->
+    <!-- ========================================================= -->
+    <section
+      id="tab-1"
+      style="display: flex;"
+      class="animate-tab-enter w-full max-w-5xl mx-auto flex-col items-center justify-center text-center"
+    >
+      <!-- Guirnalda superior decorativa en SVG -->
+      <div class="w-full max-w-2xl mb-2 sm:mb-4 opacity-90 pointer-events-none select-none">
+        <svg viewBox="0 0 600 70" class="w-full h-auto overflow-visible">
+          <path d="M10,10 Q300,65 590,10" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3" />
+          <polygon points="75,23 105,27 88,52" fill="#ff758f" />
+          <polygon points="145,32 175,35 158,60" fill="#ffd166" />
+          <polygon points="215,38 245,39 230,64" fill="#c77dff" />
+          <polygon points="285,40 315,40 300,65" fill="#ff4d6d" />
+          <polygon points="355,39 385,38 370,64" fill="#ffd166" />
+          <polygon points="425,35 455,32 442,60" fill="#ff8fa3" />
+          <polygon points="495,27 525,23 512,52" fill="#c77dff" />
+        </svg>
+      </div>
+
+      <!-- Escenario central con globos flotantes a los lados y el título en el centro -->
+      <div class="relative w-full flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 my-2">
+
+        <!-- Globos flotantes Izquierda (pointer-events-none) -->
+        <div class="hidden sm:flex flex-col items-center animate-float-1 select-none pointer-events-none">
+          <svg class="w-28 h-40 md:w-36 md:h-48 drop-shadow-lg" viewBox="0 0 140 200">
+            <defs>
+              <radialGradient id="balloonPink" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fff0f3" />
+                <stop offset="35%" stop-color="#ff758f" />
+                <stop offset="100%" stop-color="#c9184a" />
+              </radialGradient>
+              <radialGradient id="balloonGold" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fffbeb" />
+                <stop offset="40%" stop-color="#fcd34d" />
+                <stop offset="100%" stop-color="#b45309" />
+              </radialGradient>
+            </defs>
+            <path d="M88,118 Q95,155 82,190" fill="none" stroke="#d4af37" stroke-width="1.5" />
+            <ellipse cx="92" cy="75" rx="30" ry="38" fill="url(#balloonGold)" />
+            <polygon points="92,113 87,119 97,119" fill="#b45309" />
+            <ellipse cx="82" cy="60" rx="6" ry="12" transform="rotate(-20 82 60)" fill="white" opacity="0.55" />
+
+            <path d="M48,108 Q38,150 52,192" fill="none" stroke="#e5989b" stroke-width="1.8" />
+            <ellipse cx="48" cy="62" rx="34" ry="44" fill="url(#balloonPink)" />
+            <polygon points="48,106 42,113 54,113" fill="#c9184a" />
+            <ellipse cx="36" cy="46" rx="7" ry="14" transform="rotate(-22 36 46)" fill="white" opacity="0.6" />
+          </svg>
+        </div>
+
+        <!-- Bloque Tipográfico Principal -->
+        <div class="relative z-20 px-2 sm:px-6 max-w-2xl">
+          <!-- Etiqueta superior elegante -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-amber-300/80 shadow-sm mb-4 pointer-events-none select-none">
+            <span class="text-amber-500 text-sm">✦</span>
+            <span class="font-serif italic text-xs sm:text-sm tracking-widest uppercase text-rose-800">
+              Un día mágico para celebrar
+            </span>
+            <span class="text-amber-500 text-sm">✦</span>
+          </div>
+
+          <!-- Título Principal: FELIZ CUMPLEAÑOS JUANITA -->
+          <h1 class="leading-tight select-none pointer-events-none">
+            <span class="block font-display font-bold text-3xl sm:text-5xl md:text-6xl tracking-wider text-rose-900/90 drop-shadow-sm">
+              FELIZ CUMPLEAÑOS
+            </span>
+            <span class="block font-script text-7xl sm:text-8xl md:text-9xl title-shimmer mt-1 sm:mt-2 py-2">
+              Juanita
+            </span>
+          </h1>
+
+          <!-- Pastel de Cumpleaños Ilustrado en SVG con Velas Encendidas -->
+          <div class="mt-2 sm:mt-4 flex justify-center">
+            <div id="cake-trigger" class="relative z-30 group cursor-pointer" title="¡Haz clic para lanzar chispas de celebración!">
+              <svg class="w-40 h-36 sm:w-48 sm:h-40 drop-shadow-md transition-transform duration-300 group-hover:scale-105 pointer-events-none" viewBox="0 0 220 180">
+                <ellipse cx="110" cy="162" rx="88" ry="12" fill="#d4af37" />
+                <ellipse cx="110" cy="159" rx="82" ry="9" fill="#fef3c7" />
+
+                <rect x="42" y="112" width="136" height="46" rx="12" fill="#ff8fa3" />
+                <path d="M42,118 Q55,132 68,118 Q82,132 96,118 Q110,132 124,118 Q138,132 152,118 Q165,132 178,118 L178,112 L42,112 Z" fill="#fff0f3" />
+                <circle cx="60" cy="144" r="3.5" fill="#fde68a" />
+                <circle cx="85" cy="144" r="3.5" fill="#fde68a" />
+                <circle cx="110" cy="144" r="3.5" fill="#fde68a" />
+                <circle cx="135" cy="144" r="3.5" fill="#fde68a" />
+                <circle cx="160" cy="144" r="3.5" fill="#fde68a" />
+
+                <rect x="64" y="72" width="92" height="40" rx="10" fill="#ffb3c1" />
+                <path d="M64,78 Q75,90 87,78 Q98,90 110,78 Q121,90 133,78 Q144,90 156,78 L156,72 L64,72 Z" fill="#ffffff" />
+
+                <!-- 3 Velas elegantes -->
+                <rect x="82" y="44" width="7" height="28" rx="3" fill="#fde047" />
+                <path d="M85.5,24 C81,32 81,39 85.5,42 C90,39 90,32 85.5,24 Z" fill="#fb923c" class="candle-flame" />
+                <path d="M85.5,29 C83,34 83,38 85.5,40 C88,38 88,34 85.5,29 Z" fill="#fef08a" class="candle-flame" />
+
+                <rect x="106.5" y="38" width="7" height="34" rx="3" fill="#f472b6" />
+                <path d="M110,16 C105,25 105,33 110,36 C115,33 115,25 110,16 Z" fill="#fb923c" class="candle-flame" />
+                <path d="M110,22 C107,28 107,32 110,34 C113,32 113,28 110,22 Z" fill="#fef08a" class="candle-flame" />
+
+                <rect x="131" y="44" width="7" height="28" rx="3" fill="#c084fc" />
+                <path d="M134.5,24 C130,32 130,39 134.5,42 C139,39 139,32 134.5,24 Z" fill="#fb923c" class="candle-flame" />
+                <path d="M134.5,29 C132,34 132,38 134.5,40 C137,38 137,34 134.5,29 Z" fill="#fef08a" class="candle-flame" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Globos flotantes Derecha (pointer-events-none) -->
+        <div class="hidden sm:flex flex-col items-center animate-float-2 select-none pointer-events-none">
+          <svg class="w-28 h-40 md:w-36 md:h-48 drop-shadow-lg" viewBox="0 0 140 200">
+            <defs>
+              <radialGradient id="balloonLavender" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#faf5ff" />
+                <stop offset="40%" stop-color="#d8b4fe" />
+                <stop offset="100%" stop-color="#7e22ce" />
+              </radialGradient>
+              <radialGradient id="balloonCoral" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fff1f2" />
+                <stop offset="40%" stop-color="#fda4af" />
+                <stop offset="100%" stop-color="#e11d48" />
+              </radialGradient>
+            </defs>
+            <path d="M48,118 Q40,155 54,190" fill="none" stroke="#c084fc" stroke-width="1.5" />
+            <ellipse cx="48" cy="75" rx="30" ry="38" fill="url(#balloonLavender)" />
+            <polygon points="48,113 43,119 53,119" fill="#7e22ce" />
+            <ellipse cx="38" cy="60" rx="6" ry="12" transform="rotate(-20 38 60)" fill="white" opacity="0.55" />
+
+            <path d="M92,108 Q102,150 88,192" fill="none" stroke="#fb7185" stroke-width="1.8" />
+            <ellipse cx="92" cy="62" rx="34" ry="44" fill="url(#balloonCoral)" />
+            <polygon points="92,106 86,113 98,113" fill="#e11d48" />
+            <ellipse cx="80" cy="46" rx="7" ry="14" transform="rotate(-22 80 46)" fill="white" opacity="0.6" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Subtítulo breve y emotivo -->
+      <p class="font-serif italic text-base sm:text-xl text-rose-800/90 max-w-lg mx-auto mt-1 mb-7 px-4 pointer-events-none">
+        Hoy el mundo brilla un poco más porque celebramos la alegría de tu existencia.
+      </p>
+
+      <!-- Botón / Flecha infalible para pasar a la Pestaña 2 (z-50, cursor pointer) -->
+      <div class="relative z-50 flex flex-col items-center">
+        <button
+          id="btn-next-tab"
+          type="button"
+          style="position: relative; z-index: 50; cursor: pointer;"
+          class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-medium text-base sm:text-lg shadow-xl shadow-rose-400/40 hover:shadow-rose-500/60 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-pink-300"
+        >
+          <span class="tracking-wide pointer-events-none">Abrir tu sorpresa</span>
+          <span class="flex items-center justify-center w-8 h-8 rounded-full bg-white/25 animate-arrow-right pointer-events-none">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </span>
+        </button>
+        <span class="text-xs text-rose-700/80 mt-2.5 tracking-wider uppercase font-medium pointer-events-none">
+          Toca la flecha para continuar
+        </span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 2: TARJETA DE DEDICATORIA / MENSAJE ESPECIAL      -->
+    <!-- ========================================================= -->
+    <section
+      id="tab-2"
+      style="display: none;"
+      class="w-full max-w-3xl mx-auto flex-col items-center justify-center"
+    >
+      <!-- Tarjeta central estilo Glassmorphism con bordes dorados -->
+      <div class="relative z-30 w-full glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center overflow-hidden">
+
+        <!-- Detalles florales / destellos decorativos en las esquinas de la tarjeta (pointer-events-none) -->
+        <svg class="absolute top-3 left-3 w-14 h-14 text-amber-400/60 pointer-events-none" viewBox="0 0 64 64" fill="none">
+          <path d="M6,34 C6,16 16,6 34,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="14" cy="14" r="3" fill="#f472b6" />
+          <circle cx="24" cy="9" r="2" fill="#d4af37" />
+          <circle cx="9" cy="24" r="2" fill="#d4af37" />
+        </svg>
+
+        <svg class="absolute top-3 right-3 w-14 h-14 text-amber-400/60 pointer-events-none rotate-90" viewBox="0 0 64 64" fill="none">
+          <path d="M6,34 C6,16 16,6 34,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="14" cy="14" r="3" fill="#f472b6" />
+          <circle cx="24" cy="9" r="2" fill="#d4af37" />
+          <circle cx="9" cy="24" r="2" fill="#d4af37" />
+        </svg>
+
+        <!-- Encabezado Emotivo -->
+        <div class="mb-6">
+          <span class="inline-block text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-700 font-semibold mb-2">
+            Para alguien muy especial
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-rose-900 leading-tight">
+            Hoy celebramos tu vida, <span class="font-script text-4xl sm:text-6xl text-rose-600 font-normal">Juanita</span>
+          </h2>
+          <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mt-4"></div>
+        </div>
+
+        <!-- Mensaje principal de cumpleaños -->
+        <div class="relative z-40 bg-white/70 rounded-2xl p-5 sm:p-7 border border-rose-200/80 shadow-inner mb-6">
+          <p
+            id="dedication-text"
+            class="font-serif text-base sm:text-lg md:text-xl text-rose-950/90 leading-relaxed whitespace-pre-line"
+          >Espero que la vida te regale muchísimas cosas bonitas, porque de verdad te las mereces. 
+Quiero que sepas que valoro muchísimo tu amistad, nunca cambies.
+Agradezco mucho haberte conocido y poder contar con una persona como tu.
+Admiro mucho la persona que eres, tu forma de ser, lo auténtica que eres, ojalá nunca olvides lo mucho que vales.
+Nunca dudes de lo importante que eres y de la huella tan bonita que dejas en las personas que te queremos. Te deseo lo mejor hoy en tú día, y siempre.
+¡Disfruta mucho, que sigas cumpliendo muchísimos más!</p>
+
+          <!-- Área de edición oculta por defecto -->
+          <textarea
+            id="dedication-editor"
+            rows="6"
+            class="hidden w-full rounded-xl p-3 text-base font-serif text-rose-950 bg-white/95 border border-amber-400 focus:outline-none focus:ring-2 focus:ring-rose-400"
+          ></textarea>
+
+          <!-- Botón discreto para editar o guardar el mensaje -->
+          <div class="mt-4 flex justify-end">
+            <button
+              id="btn-edit-message"
+              type="button"
+              class="relative z-50 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-100/90 hover:bg-rose-200/90 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span id="edit-btn-label" class="pointer-events-none">Editar mensaje</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Tarjetas interactivas sorpresa -->
+        <div class="relative z-40 mb-7">
+          <p class="text-xs uppercase tracking-widest text-rose-700/80 font-medium mb-3">
+            Toca cada tarjeta para descubrir un detalle
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <!-- Tarjeta 1 -->
+            <button
+              type="button"
+              id="mini-card-0"
+              class="relative z-50 cursor-pointer group p-4 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-100/85 hover:from-rose-100 hover:to-amber-50 border border-amber-300/80 shadow-sm transition-all duration-300 hover:-translate-y-1 text-center"
+            >
+              <div class="text-2xl mb-1.5 pointer-events-none">✨</div>
+              <h3 class="font-serif font-semibold text-sm text-rose-900 pointer-events-none">Un deseo para ti</h3>
+              <p id="mini-text-0" class="text-xs text-rose-800 mt-1.5 leading-snug pointer-events-none">
+                Toca para abrir...
+              </p>
+            </button>
+
+            <!-- Tarjeta 2 -->
+            <button
+              type="button"
+              id="mini-card-1"
+              class="relative z-50 cursor-pointer group p-4 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-100/85 hover:from-purple-100 hover:to-amber-50 border border-amber-300/80 shadow-sm transition-all duration-300 hover:-translate-y-1 text-center"
+            >
+              <div class="text-2xl mb-1.5 pointer-events-none">🌸</div>
+              <h3 class="font-serif font-semibold text-sm text-rose-900 pointer-events-none">Lo que te hace única</h3>
+              <p id="mini-text-1" class="text-xs text-rose-800 mt-1.5 leading-snug pointer-events-none">
+                Toca para abrir...
+              </p>
+            </button>
+
+            <!-- Tarjeta 3 -->
+            <button
+              type="button"
+              id="mini-card-2"
+              class="relative z-50 cursor-pointer group p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-rose-100/85 hover:from-amber-100 hover:to-pink-50 border border-amber-300/80 shadow-sm transition-all duration-300 hover:-translate-y-1 text-center"
+            >
+              <div class="text-2xl mb-1.5 pointer-events-none">🥂</div>
+              <h3 class="font-serif font-semibold text-sm text-rose-900 pointer-events-none">Un brindis por hoy</h3>
+              <p id="mini-text-2" class="text-xs text-rose-800 mt-1.5 leading-snug pointer-events-none">
+                Toca para abrir...
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Vela Interactiva para "Pedir un deseo" -->
+        <div class="relative z-40 pt-4 border-t border-rose-200/70 flex flex-col items-center">
+          <button
+            type="button"
+            id="wish-candle-box"
+            class="relative z-50 cursor-pointer inline-flex flex-col items-center group select-none bg-transparent border-0 focus:outline-none"
+          >
+            <svg class="w-16 h-20 transition-transform duration-300 group-hover:scale-110 pointer-events-none" viewBox="0 0 80 100">
+              <!-- Llama de la vela -->
+              <g id="wish-flame">
+                <circle cx="40" cy="24" r="14" fill="#fde047" opacity="0.35" class="candle-flame" />
+                <path d="M40,10 C33,22 33,32 40,36 C47,32 47,22 40,10 Z" fill="#f97316" class="candle-flame" />
+                <path d="M40,18 C36,25 36,31 40,34 C44,31 44,25 40,18 Z" fill="#fef08a" class="candle-flame" />
+              </g>
+              <!-- Humito suave que aparece al pedir el deseo -->
+              <path
+                id="wish-smoke"
+                d="M40,34 Q35,24 42,16 Q47,9 39,3"
+                fill="none"
+                stroke="#9ca3af"
+                stroke-width="2"
+                stroke-linecap="round"
+                class="hidden opacity-75"
+              />
+              <!-- Pabilo -->
+              <line x1="40" y1="36" x2="40" y2="42" stroke="#4b5563" stroke-width="2" />
+              <!-- Cuerpo de la vela -->
+              <rect x="31" y="42" width="18" height="46" rx="5" fill="#fb7185" />
+              <path d="M31,52 L49,60 M31,66 L49,74" stroke="#ffe4e6" stroke-width="2.5" />
+              <!-- Base dorada -->
+              <ellipse cx="40" cy="90" rx="22" ry="5" fill="#d4af37" />
+            </svg>
+
+            <span
+              id="wish-prompt"
+              class="mt-1 px-4 py-1.5 rounded-full bg-amber-100/95 text-amber-900 border border-amber-300 text-xs sm:text-sm font-medium shadow-sm transition-all pointer-events-none"
+            >
+              ✨ Cierra los ojos, pide un deseo y toca la vela
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lógica Completa de Navegación, Confeti en Canvas, Tarjetas y Audio Web -->
+  <script>
+    (function () {
+      /* =========================================================
+         1. NAVEGACIÓN INFALIBLE ENTRE LAS 2 PESTAÑAS
+         ========================================================= */
+      let currentTab = 1;
+
+      function switchTab(targetTab) {
+        const tab1 = document.getElementById('tab-1');
+        const tab2 = document.getElementById('tab-2');
+        const btnBack = document.getElementById('btn-back');
+        const dot1 = document.getElementById('dot-1');
+        const dot2 = document.getElementById('dot-2');
+
+        if (!tab1 || !tab2) return;
+
+        if (targetTab === 2) {
+          tab1.style.display = 'none';
+          tab1.classList.remove('animate-tab-enter');
+
+          tab2.style.display = 'flex';
+          // Reiniciar animación suave de entrada
+          void tab2.offsetWidth;
+          tab2.classList.add('animate-tab-enter');
+
+          if (btnBack) btnBack.style.display = 'inline-flex';
+
+          if (dot1) dot1.className = 'w-2.5 h-2.5 rounded-full bg-rose-300 hover:bg-rose-400 transition-all duration-300 cursor-pointer';
+          if (dot2) dot2.className = 'w-7 h-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300 cursor-pointer';
+
+          launchConfettiBurst();
+        } else {
+          tab2.style.display = 'none';
+          tab2.classList.remove('animate-tab-enter');
+
+          tab1.style.display = 'flex';
+          void tab1.offsetWidth;
+          tab1.classList.add('animate-tab-enter');
+
+          if (btnBack) btnBack.style.display = 'none';
+
+          if (dot1) dot1.className = 'w-7 h-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300 cursor-pointer';
+          if (dot2) dot2.className = 'w-2.5 h-2.5 rounded-full bg-rose-300 hover:bg-rose-400 transition-all duration-300 cursor-pointer';
+        }
+
+        currentTab = targetTab;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =========================================================
+         2. EDICIÓN OPCIONAL DEL MENSAJE EN LA PESTAÑA 2
+         ========================================================= */
+      let isEditing = false;
+
+      function toggleEditMessage() {
+        const textEl = document.getElementById('dedication-text');
+        const editorEl = document.getElementById('dedication-editor');
+        const btnLabel = document.getElementById('edit-btn-label');
+
+        if (!textEl || !editorEl || !btnLabel) return;
+
+        if (!isEditing) {
+          editorEl.value = textEl.innerText;
+          textEl.classList.add('hidden');
+          editorEl.classList.remove('hidden');
+          editorEl.focus();
+          btnLabel.innerText = 'Guardar mensaje';
+          isEditing = true;
+        } else {
+          const updatedText = editorEl.value.trim();
+          if (updatedText.length > 0) {
+            textEl.innerText = updatedText;
+          }
+          editorEl.classList.add('hidden');
+          textEl.classList.remove('hidden');
+          btnLabel.innerText = 'Editar mensaje';
+          isEditing = false;
+        }
+      }
+
+      /* =========================================================
+         3. TARJETAS INTERACTIVAS EN PESTAÑA 2
+         ========================================================= */
+      const cardMessages = [
+        'Que nunca te falten motivos para sonreír, abrazos de las personas que quieres y experiencias que hagan latir fuerte tu corazón.',
+        'Tu manera de ver la vida, tu autenticidad y esa forma tan especial de hacer sentir bien a los demás te hacen inolvidable.',
+        'Por tu vida Juanita, tus sueños y todo lo maravilloso que está por venir en este nuevo año que llega.'
+      ];
+      const revealedState = [false, false, false];
+
+      function revealCard(index) {
+        const cardEl = document.getElementById('mini-card-' + index);
+        const textEl = document.getElementById('mini-text-' + index);
+        if (!cardEl || !textEl) return;
+
+        if (!revealedState[index]) {
+          textEl.textContent = cardMessages[index];
+          cardEl.classList.add('card-revealed');
+          revealedState[index] = true;
+          launchConfettiBurst(24);
+        } else {
+          textEl.textContent = 'Toca para abrir...';
+          cardEl.classList.remove('card-revealed');
+          revealedState[index] = false;
+        }
+      }
+
+      /* =========================================================
+         4. VELA INTERACTIVA PARA PEDIR UN DESEO
+         ========================================================= */
+      let wishMade = false;
+
+      function makeAWish() {
+        const flame = document.getElementById('wish-flame');
+        const smoke = document.getElementById('wish-smoke');
+        const prompt = document.getElementById('wish-prompt');
+        if (!flame || !smoke || !prompt) return;
+
+        if (!wishMade) {
+          flame.classList.add('hidden');
+          smoke.classList.remove('hidden');
+          prompt.innerHTML = '🌟 ¡Deseo enviado al universo! Que se te cumpla todo, Juanita (toca para encender)';
+          prompt.className = 'mt-1 px-4 py-1.5 rounded-full bg-rose-100 text-rose-900 border border-rose-300 text-xs sm:text-sm font-medium shadow-sm transition-all pointer-events-none';
+          wishMade = true;
+          launchConfettiBurst(70);
+        } else {
+          flame.classList.remove('hidden');
+          smoke.classList.add('hidden');
+          prompt.innerHTML = '✨ Cierra los ojos, pide un deseo y toca la vela';
+          prompt.className = 'mt-1 px-4 py-1.5 rounded-full bg-amber-100/95 text-amber-900 border border-amber-300 text-xs sm:text-sm font-medium shadow-sm transition-all pointer-events-none';
+          wishMade = false;
+        }
+      }
+
+      /* =========================================================
+         5. ANIMACIÓN CONTINUA DE CONFETI EN CANVAS
+         ========================================================= */
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let particles = [];
+      const colors = ['#ff4d6d', '#ffb703', '#c77dff', '#ff8fa3', '#d4af37', '#ffd166', '#f72585'];
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function createParticle(isBurst) {
+        const w = canvas ? canvas.width : window.innerWidth;
+        const h = canvas ? canvas.height : window.innerHeight;
+        return {
+          x: isBurst ? w * 0.5 + (Math.random() - 0.5) * 160 : Math.random() * w,
+          y: isBurst ? h * 0.45 : Math.random() * -h,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: isBurst ? (Math.random() - 0.5) * 11 : (Math.random() - 0.5) * 1.4,
+          vy: isBurst ? (Math.random() - 0.8) * 10 : Math.random() * 1.8 + 0.9,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 7,
+          shape: Math.random() > 0.35 ? 'rect' : 'circle',
+          isBurst: !!isBurst,
+          life: 1
+        };
+      }
+
+      for (let i = 0; i < 48; i++) {
+        const p = createParticle(false);
+        p.y = Math.random() * (canvas ? canvas.height : 600);
+        particles.push(p);
+      }
+
+      function launchConfettiBurst(count) {
+        const total = count || 55;
+        for (let i = 0; i < total; i++) {
+          particles.push(createParticle(true));
+        }
+      }
+
+      function animateConfetti() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+
+          if (p.isBurst) {
+            p.vy += 0.22; // gravedad suave
+            p.vx *= 0.985;
+            p.life -= 0.012;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          if (p.isBurst && (p.life <= 0 || p.y > canvas.height + 30)) {
+            particles.splice(i, 1);
+          } else if (!p.isBurst && p.y > canvas.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+        }
+
+        requestAnimationFrame(animateConfetti);
+      }
+
+      animateConfetti();
+
+      /* =========================================================
+         6. MELODÍA DE CUMPLEAÑOS CON WEB AUDIO API (SIN DEPENDENCIAS)
+         ========================================================= */
+      let audioCtx = null;
+      let isPlayingMusic = false;
+      let musicTimer = null;
+
+      // Notas de "Feliz Cumpleaños" en Hz y duración en ms
+      const birthdayMelody = [
+        { freq: 261.63, dur: 320 }, // Do
+        { freq: 261.63, dur: 220 }, // Do
+        { freq: 293.66, dur: 520 }, // Re
+        { freq: 261.63, dur: 520 }, // Do
+        { freq: 349.23, dur: 520 }, // Fa
+        { freq: 329.63, dur: 900 }, // Mi
+
+        { freq: 261.63, dur: 320 }, // Do
+        { freq: 261.63, dur: 220 }, // Do
+        { freq: 293.66, dur: 520 }, // Re
+        { freq: 261.63, dur: 520 }, // Do
+        { freq: 392.00, dur: 520 }, // Sol
+        { freq: 349.23, dur: 900 }, // Fa
+
+        { freq: 261.63, dur: 320 }, // Do
+        { freq: 261.63, dur: 220 }, // Do
+        { freq: 523.25, dur: 520 }, // Do octava
+        { freq: 440.00, dur: 520 }, // La
+        { freq: 349.23, dur: 520 }, // Fa
+        { freq: 329.63, dur: 520 }, // Mi
+        { freq: 293.66, dur: 900 }, // Re
+
+        { freq: 466.16, dur: 320 }, // Sib
+        { freq: 466.16, dur: 220 }, // Sib
+        { freq: 440.00, dur: 520 }, // La
+        { freq: 349.23, dur: 520 }, // Fa
+        { freq: 392.00, dur: 520 }, // Sol
+        { freq: 349.23, dur: 1100 } // Fa
+      ];
+
+      function playNote(freq, duration) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration / 1000);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration / 1000 + 0.02);
+      }
+
+      function toggleBirthdayMusic() {
+        const label = document.getElementById('music-label');
+        const btn = document.getElementById('btn-music');
+
+        if (isPlayingMusic) {
+          isPlayingMusic = false;
+          clearTimeout(musicTimer);
+          if (label) label.textContent = 'Música';
+          if (btn) btn.classList.remove('ring-2', 'ring-rose-400');
+          return;
+        }
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        isPlayingMusic = true;
+        if (label) label.textContent = 'Pausar';
+        if (btn) btn.classList.add('ring-2', 'ring-rose-400');
+
+        let noteIndex = 0;
+
+        function stepMelody() {
+          if (!isPlayingMusic) return;
+          const note = birthdayMelody[noteIndex];
+          playNote(note.freq, note.dur);
+          noteIndex = (noteIndex + 1) % birthdayMelody.length;
+          const pauseBetweenLoops = noteIndex === 0 ? 900 : 65;
+          musicTimer = setTimeout(stepMelody, note.dur + pauseBetweenLoops);
+        }
+
+        stepMelody();
+      }
+
+      /* =========================================================
+         7. VINCULACIÓN DE EVENTOS AL CARGAR EL DOM
+         ========================================================= */
+      function initEvents() {
+        const btnNext = document.getElementById('btn-next-tab');
+        const btnBack = document.getElementById('btn-back');
+        const dot1 = document.getElementById('dot-1');
+        const dot2 = document.getElementById('dot-2');
+        const btnBurst = document.getElementById('btn-burst');
+        const btnMusic = document.getElementById('btn-music');
+        const cakeTrigger = document.getElementById('cake-trigger');
+        const btnEdit = document.getElementById('btn-edit-message');
+        const wishBox = document.getElementById('wish-candle-box');
+
+        if (btnNext) {
+          btnNext.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            switchTab(2);
+          });
+        }
+
+        if (btnBack) {
+          btnBack.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            switchTab(1);
+          });
+        }
+
+        if (dot1) dot1.addEventListener('click', function () { switchTab(1); });
+        if (dot2) dot2.addEventListener('click', function () { switchTab(2); });
+
+        if (btnBurst) btnBurst.addEventListener('click', function () { launchConfettiBurst(60); });
+        if (btnMusic) btnMusic.addEventListener('click', toggleBirthdayMusic);
+        if (cakeTrigger) cakeTrigger.addEventListener('click', function () { launchConfettiBurst(45); });
+        if (btnEdit) btnEdit.addEventListener('click', toggleEditMessage);
+        if (wishBox) wishBox.addEventListener('click', makeAWish);
+
+        for (let i = 0; i < 3; i++) {
+          const card = document.getElementById('mini-card-' + i);
+          if (card) {
+            card.addEventListener('click', function () {
+              revealCard(i);
+            });
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEvents);
+      } else {
+        initEvents();
+      }
+    })();
+  </script>
+</body>
+</html>
